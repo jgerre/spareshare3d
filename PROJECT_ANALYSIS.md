@@ -4,11 +4,11 @@
 
 This report describes the checked-in Laravel API and React client as they exist today. The Laravel code is the source of business behavior; recommendations for the .NET replacement are proposals, not claims about the existing implementation.
 
-Inspected areas include `printspare-server/routes`, `app/Models`, `app/Http`, `app/Services`, `app/Repositories`, `app/Policies`, database migrations and seeders, `config`, Laravel tests and OpenAPI documentation, plus `client/src`, its API types and package configuration.
+Inspected areas include `SpareShare3d-server/routes`, `app/Models`, `app/Http`, `app/Services`, `app/Repositories`, `app/Policies`, database migrations and seeders, `config`, Laravel tests and OpenAPI documentation, plus `client/src`, its API types and package configuration.
 
 ## Executive summary
 
-PrintSpare is a versioned REST API and separate React SPA for publishing and browsing 3D-printable models and replacement parts. Users register, create model records, upload one or more 3D files and preview images, and rate models. Owners can manage their own submissions; admins can manage categories and remove any model.
+SpareShare3d is a versioned REST API and separate React SPA for publishing and browsing 3D-printable models and replacement parts. Users register, create model records, upload one or more 3D files and preview images, and rate models. Owners can manage their own submissions; admins can manage categories and remove any model.
 
 The backend is Laravel 13.17+ with PHP 8.3+, Eloquent and MySQL in the sample configuration. Tests run on in-memory SQLite. The client is React 19, TypeScript, Vite, Axios, TanStack Query, React Router and Three.js. The backend currently authenticates browser requests with Laravel Sanctum's stateful session cookies and CSRF protection; it does not use JWT for the SPA.
 
@@ -35,7 +35,7 @@ Laravel API (PHP 8.3+, Laravel 13, :8000; /api/v1)
 
 | Concern | Current implementation |
 |---|---|
-| Routing | Versioned routes in `printspare-server/routes/api.php`; auth and admin route groups use Sanctum and the `can:admin` gate. |
+| Routing | Versioned routes in `SpareShare3d-server/routes/api.php`; auth and admin route groups use Sanctum and the `can:admin` gate. |
 | Controllers | Seven API controllers for auth, categories, models, model files, parts, rankings, and user profile/uploads. |
 | Input validation | Laravel Form Requests for auth, model filters, profile, ranking and file uploads; category administration validates inline. |
 | Response mapping | JSON Resources expose explicit user, category, model, model-part and ranking shapes. Paginated collections use Laravel pagination links and metadata. |
@@ -45,7 +45,7 @@ Laravel API (PHP 8.3+, Laravel 13, :8000; /api/v1)
 | Authentication | Sanctum stateful browser session, session regeneration on login/register, CSRF-cookie initialization before mutations, and password reset notifications. Auth routes are throttled to 10 requests/minute per normalized email/IP key. |
 | Files | Files are written to Laravel's local `public` disk in `storage/app/public/models/...`; `storage:link` exposes public URLs. Uploads accept STL, OBJ, GLTF and GLB, up to 100 MiB. Preview images accept PNG/JPG/JPEG/WEBP, up to 10 MiB for whole-model previews and 5 MiB for part previews. |
 | Async work | Database queue tables and queue configuration exist, and the README suggests running a worker. No application job, scheduled task, or dispatch use was found in the inspected `app`/`routes` code. `BLENDER_BINARY` is configured/documented, but the currently inspected upload path does not dispatch a preview-rendering job. |
-| OpenAPI | A checked-in OpenAPI 3.1 file exists at `printspare-server/docs/openapi.yaml`. It is not generated from the running app and has at least one inconsistency with implementation behavior (see risks). |
+| OpenAPI | A checked-in OpenAPI 3.1 file exists at `SpareShare3d-server/docs/openapi.yaml`. It is not generated from the running app and has at least one inconsistency with implementation behavior (see risks). |
 | Tests | PHPUnit 12 and Laravel feature tests cover auth, catalog, uploads, parts, rankings, profile and admin behavior; test configuration uses SQLite `:memory:`. A `.NET` test suite does not exist. |
 
 ### Domain model and relationships
@@ -123,7 +123,7 @@ The requirement specifies ASP.NET Identity plus JWT, but the current client is c
 
 ## Data, storage and configuration
 
-- `printspare-server/.env.example` currently selects MySQL on port 3306, local public filesystem storage, database sessions/cache/queues, local log mail, and localhost SPA origins. AWS/S3 configuration is present in `config/filesystems.php` but not selected by default.
+- `SpareShare3d-server/.env.example` currently selects MySQL on port 3306, local public filesystem storage, database sessions/cache/queues, local log mail, and localhost SPA origins. AWS/S3 configuration is present in `config/filesystems.php` but not selected by default.
 - Database migrations define users/password reset tokens, categories, models, rankings, model parts and framework tables for Sanctum tokens, sessions, cache and queues.
 - Only `CategorySeeder` is called by `DatabaseSeeder`; it idempotently seeds eight categories. There is no seeded demo account/model data in the inspected seeder.
 - Uploaded files are distinct from database records. A SQL migration alone cannot migrate or preserve file bytes. Model deletion removes the local model directory, while part deletion removes its files explicitly.

@@ -1,6 +1,6 @@
-# PrintSpare Client
+# SpareShare3d Client
 
-React 19, TypeScript, and Vite SPA for the .NET 10 PrintSpare API.
+React 19, TypeScript, and Vite SPA for the .NET 10 SpareShare3d API.
 
 ## Setup
 

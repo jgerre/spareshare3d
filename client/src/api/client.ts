@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const accessTokenKey = 'printspare.access-token'
+const accessTokenKey = 'SpareShare3d.access-token'
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5177',

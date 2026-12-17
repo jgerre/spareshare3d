@@ -3,11 +3,11 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using PrintSpare.Api.Data;
+using Spareshare3d.Api.Data;
 
 #nullable disable
 
-namespace PrintSpare.Api.Data.Migrations
+namespace Spareshare3d.Api.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     partial class ApplicationDbContextModelSnapshot : ModelSnapshot
@@ -143,7 +143,7 @@ namespace PrintSpare.Api.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.AppUser", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.AppUser", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -221,7 +221,7 @@ namespace PrintSpare.Api.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.Category", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -256,7 +256,7 @@ namespace PrintSpare.Api.Data.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.Model", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.Model", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -313,7 +313,7 @@ namespace PrintSpare.Api.Data.Migrations
                     b.ToTable("Models");
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.ModelPart", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.ModelPart", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -359,7 +359,7 @@ namespace PrintSpare.Api.Data.Migrations
                     b.ToTable("ModelParts");
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.Ranking", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.Ranking", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -398,7 +398,7 @@ namespace PrintSpare.Api.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
                 {
-                    b.HasOne("PrintSpare.Api.Domain.AppUser", null)
+                    b.HasOne("SpareShare3d.Api.Domain.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -407,7 +407,7 @@ namespace PrintSpare.Api.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
                 {
-                    b.HasOne("PrintSpare.Api.Domain.AppUser", null)
+                    b.HasOne("SpareShare3d.Api.Domain.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -422,7 +422,7 @@ namespace PrintSpare.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("PrintSpare.Api.Domain.AppUser", null)
+                    b.HasOne("SpareShare3d.Api.Domain.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -431,22 +431,22 @@ namespace PrintSpare.Api.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
                 {
-                    b.HasOne("PrintSpare.Api.Domain.AppUser", null)
+                    b.HasOne("SpareShare3d.Api.Domain.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.Model", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.Model", b =>
                 {
-                    b.HasOne("PrintSpare.Api.Domain.Category", "Category")
+                    b.HasOne("SpareShare3d.Api.Domain.Category", "Category")
                         .WithMany("Models")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("PrintSpare.Api.Domain.AppUser", "User")
+                    b.HasOne("SpareShare3d.Api.Domain.AppUser", "User")
                         .WithMany("Models")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -457,9 +457,9 @@ namespace PrintSpare.Api.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.ModelPart", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.ModelPart", b =>
                 {
-                    b.HasOne("PrintSpare.Api.Domain.Model", "Model")
+                    b.HasOne("SpareShare3d.Api.Domain.Model", "Model")
                         .WithMany("Parts")
                         .HasForeignKey("ModelId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -468,15 +468,15 @@ namespace PrintSpare.Api.Data.Migrations
                     b.Navigation("Model");
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.Ranking", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.Ranking", b =>
                 {
-                    b.HasOne("PrintSpare.Api.Domain.Model", "Model")
+                    b.HasOne("SpareShare3d.Api.Domain.Model", "Model")
                         .WithMany("Rankings")
                         .HasForeignKey("ModelId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("PrintSpare.Api.Domain.AppUser", "User")
+                    b.HasOne("SpareShare3d.Api.Domain.AppUser", "User")
                         .WithMany("Rankings")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -487,19 +487,19 @@ namespace PrintSpare.Api.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.AppUser", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.AppUser", b =>
                 {
                     b.Navigation("Models");
 
                     b.Navigation("Rankings");
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.Category", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.Category", b =>
                 {
                     b.Navigation("Models");
                 });
 
-            modelBuilder.Entity("PrintSpare.Api.Domain.Model", b =>
+            modelBuilder.Entity("SpareShare3d.Api.Domain.Model", b =>
                 {
                     b.Navigation("Parts");
 

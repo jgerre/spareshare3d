@@ -11,11 +11,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using Serilog;
-using PrintSpare.Api;
-using PrintSpare.Api.Data;
-using PrintSpare.Api.Domain;
-using PrintSpare.Api.Endpoints;
-using PrintSpare.Api.Services;
+using SpareShare3d.Api;
+using SpareShare3d.Api.Data;
+using SpareShare3d.Api.Domain;
+using SpareShare3d.Api.Endpoints;
+using SpareShare3d.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -74,9 +74,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
-            ValidIssuer = builder.Configuration["Auth:Issuer"] ?? "PrintSpare",
+            ValidIssuer = builder.Configuration["Auth:Issuer"] ?? "SpareShare3d",
             ValidateAudience = true,
-            ValidAudience = builder.Configuration["Auth:Audience"] ?? "PrintSpare.Client",
+            ValidAudience = builder.Configuration["Auth:Audience"] ?? "SpareShare3d.Client",
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey)),
             ValidateLifetime = true,
@@ -128,8 +128,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddSingleton(new TokenSettings(
     signingKey,
-    builder.Configuration["Auth:Issuer"] ?? "PrintSpare",
-    builder.Configuration["Auth:Audience"] ?? "PrintSpare.Client",
+    builder.Configuration["Auth:Issuer"] ?? "SpareShare3d",
+    builder.Configuration["Auth:Audience"] ?? "SpareShare3d.Client",
     TimeSpan.FromMinutes(builder.Configuration.GetValue("Auth:AccessTokenMinutes", 30)),
     TimeSpan.FromHours(builder.Configuration.GetValue("Files:SignedUrlHours", 1))));
 builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
@@ -154,7 +154,7 @@ app.UseAuthorization();
 
 app.MapGet("/", () => Results.Redirect("/scalar/v1")).ExcludeFromDescription();
 app.MapHealthChecks("/health");
-app.MapPrintSpareEndpoints();
+app.MapSpareShare3dEndpoints();
 
 await DatabaseInitializer.InitializeAsync(app.Services, app.Configuration);
 

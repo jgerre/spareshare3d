@@ -8,7 +8,7 @@ Do not port Laravel classes one-for-one. Preserve tested behavior and public API
 
 ## Current observed baseline
 
-- Backend: standalone Laravel 13 API at `printspare-server/`, PHP 8.3+.
+- Backend: standalone Laravel 13 API at `SpareShare3d-server/`, PHP 8.3+.
 - Frontend: React SPA at `client/`.
 - Target folder: `api/`, currently empty.
 - Current DB configuration: MySQL. Current Laravel test DB: in-memory SQLite.

@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace PrintSpare.Api.Services;
+namespace Spareshare3d.Api.Services;
 
 public sealed class SignedUrlService(TokenSettings settings, IHttpContextAccessor contextAccessor)
 {

@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/PrintSpare.Api/PrintSpare.Api.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/PrintSpare.Api.Tests/PrintSpare.Api.Tests.csproj" />
-  </Folder>
-</Solution>

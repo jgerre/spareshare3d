@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PrintSpare.Api.Domain;
+using Spareshare3d.Api.Domain;
 
-namespace PrintSpare.Api.Data;
+namespace Spareshare3d.Api.Data;
 
 public static class DatabaseInitializer
 {

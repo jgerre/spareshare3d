@@ -1,9 +1,8 @@
-using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace PrintSpare.Api.Data.Migrations
+namespace Spareshare3d.Api.Data.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

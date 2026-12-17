@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\PrintSpare.Api\PrintSpare.Api.csproj" />
+    <ProjectReference Include="..\..\src\spareshare3d.Api\SpareShare3d.Api.csproj" />
   </ItemGroup>
 
 </Project>

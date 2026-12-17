@@ -1,6 +1,6 @@
-# PrintSpare API
+# SpareShare3d
 
-ASP.NET Core 10 minimal API for the PrintSpare client. It uses EF Core migrations, SQLite by default, optional SQL Server, JWT bearer authentication, and local file storage.
+ASP.NET Core 10 minimal API for the SpareShare3d client. It uses EF Core migrations, SQLite by default, optional SQL Server, JWT bearer authentication, and local file storage.
 
 ## Requirements
 
@@ -11,13 +11,13 @@ ASP.NET Core 10 minimal API for the PrintSpare client. It uses EF Core migration
 From the repository root:
 
 ```sh
-dotnet restore api/PrintSpare.slnx
-dotnet run --project api/src/PrintSpare.Api
+dotnet restore api/SpareShare3d.slnx
+dotnet run --project api/src/SpareShare3d.Api
 ```
 
 The Development launch profile listens at `http://localhost:5177`. The API applies EF Core migrations and seeds the default categories on startup. Visit [Scalar](http://localhost:5177/scalar/v1) for interactive API documentation, or [OpenAPI JSON](http://localhost:5177/openapi/v1.json). Health status is at `/health`.
 
-The default SQLite database is created in the API project directory. Uploaded models and previews are stored under `api/src/PrintSpare.Api/data/uploads/`; keep this directory and the database in backups.
+The default SQLite database is created in the API project directory. Uploaded models and previews are stored under `api/src/SpareShare3d.Api/data/uploads/`; keep this directory and the database in backups.
 
 ## Configuration
 
@@ -45,5 +45,5 @@ The client defaults to `http://localhost:5177`. Override this with `VITE_API_URL
 ## Tests
 
 ```sh
-dotnet test api/PrintSpare.slnx
+dotnet test api/SpareShare3d.slnx
 ```

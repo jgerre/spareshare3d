@@ -3,10 +3,9 @@ using System.Buffers.Binary;
 using System.Text;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
-using PrintSpare.Api.Data;
-using PrintSpare.Api.Domain;
 
-namespace PrintSpare.Api.Services;
+
+namespace Spareshare3d.Api.Services;
 
 public sealed class FileService(ApplicationDbContext db, IFileStorage storage, ILogger<FileService> logger)
 {
@@ -147,7 +146,7 @@ public sealed class FileService(ApplicationDbContext db, IFileStorage storage, I
             return (content, $"{SafeName(parts[0].Name)}.{parts[0].FileType}");
         }
 
-        var temporaryFile = Path.Combine(Path.GetTempPath(), $"printspare-{Guid.NewGuid():N}.zip");
+        var temporaryFile = Path.Combine(Path.GetTempPath(), $"SpareShare3d-{Guid.NewGuid():N}.zip");
         try
         {
             await using (var output = new FileStream(temporaryFile, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 81920, FileOptions.Asynchronous))

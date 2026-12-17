@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using PrintSpare.Api.Domain;
+using Spareshare3d.Api.Domain;
 
-namespace PrintSpare.Api.Data;
+namespace Spareshare3d.Api.Data;
 
 public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
     : IdentityDbContext<AppUser, IdentityRole<int>, int>(options)

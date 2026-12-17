@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace PrintSpare.Api.Contracts;
+namespace Spareshare3d.Api.Contracts;
 
 public sealed record ApiEnvelope<T>(T Data);
 public sealed record ApiUser(int Id, string Name, string Email, bool IsAdmin, DateTimeOffset CreatedAt);

@@ -10,14 +10,14 @@ This is a target proposal. The existing behavior is documented in `PROJECT_ANALY
 
 ```text
 api/
-  PrintSpare.sln
+  SpareShare3d.sln
   src/
-    PrintSpare.Api/              HTTP endpoints, auth, OpenAPI, DI, configuration
-    PrintSpare.Core/             domain types and focused business rules
-    PrintSpare.Infrastructure/   EF Core, Identity, file storage, email adapters
+    SpareShare3d.Api/              HTTP endpoints, auth, OpenAPI, DI, configuration
+    SpareShare3d.Core/             domain types and focused business rules
+    SpareShare3d.Infrastructure/   EF Core, Identity, file storage, email adapters
   tests/
-    PrintSpare.UnitTests/
-    PrintSpare.IntegrationTests/
+    SpareShare3d.UnitTests/
+    SpareShare3d.IntegrationTests/
 ```
 
 Start with these projects only if the boundaries help the learner understand code ownership. An even simpler first vertical slice can keep API/domain/persistence in one project and tests in a second; split `Core`/`Infrastructure` when the domain or adapters become large enough to benefit. Do not create a project per feature.

@@ -1,10 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.WebUtilities;
-using PrintSpare.Api.Contracts;
-using PrintSpare.Api.Data;
-using PrintSpare.Api.Domain;
 
-namespace PrintSpare.Api.Services;
+
+namespace Spareshare3d.Api.Services;
 
 public sealed class CatalogService(ApplicationDbContext db, SignedUrlService signedUrls)
 {

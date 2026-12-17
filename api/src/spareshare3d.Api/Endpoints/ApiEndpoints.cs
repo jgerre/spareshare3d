@@ -4,18 +4,18 @@ using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PrintSpare.Api.Contracts;
-using PrintSpare.Api.Data;
-using PrintSpare.Api.Domain;
-using PrintSpare.Api.Services;
+using Spareshare3d.Api.Contracts;
+using Spareshare3d.Api.Data;
+using Spareshare3d.Api.Domain;
+using Spareshare3d.Api.Services;
 
-namespace PrintSpare.Api.Endpoints;
+namespace Spareshare3d.Api.Endpoints;
 
 public static class ApiEndpoints
 {
     private static readonly string[] ModelStatuses = ["draft", "processing", "ready", "rejected", "failed"];
 
-    public static IEndpointRouteBuilder MapPrintSpareEndpoints(this IEndpointRouteBuilder endpoints)
+    public static IEndpointRouteBuilder MapSpareShare3dEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var api = endpoints.MapGroup("/api/v1");
         MapAuth(api);

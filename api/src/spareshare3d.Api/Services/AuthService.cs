@@ -3,11 +3,8 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
-using PrintSpare.Api.Contracts;
-using PrintSpare.Api.Data;
-using PrintSpare.Api.Domain;
 
-namespace PrintSpare.Api.Services;
+namespace Spareshare3d.Api.Services;
 
 public sealed class AuthService(
     UserManager<AppUser> users,

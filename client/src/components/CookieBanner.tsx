@@ -66,7 +66,7 @@ export function CookieBanner() {
                 <strong>Strictly Necessary (Always Active)</strong>
               </div>
               <p>
-                Essential for core system functionality, user authentication state (<code className="cookie-code">printspare_session</code>),
+                Essential for core system functionality, user authentication state (<code className="cookie-code">SpareShare3d_session</code>),
                 and forgery attack defense (<code className="cookie-code">XSRF-TOKEN</code>). Cannot be switched off under European law.
               </p>
             </div>

@@ -1,4 +1,4 @@
-# PrintSpare
+# SpareShare3d
 
 3D model sharing focused on 3D printing for home repair.
 
@@ -6,12 +6,12 @@
 
 - [`api/`](./api/README.md) — .NET 10 API, EF Core persistence, JWT authentication, and local file storage.
 - [`client/`](./client/README.md) — React 19 / Vite web client.
-- [`printspare-server/`](./printspare-server/README.md) — original Laravel backend retained for reference.
+- [`SpareShare3d-server/`](./SpareShare3d-server/README.md) — original Laravel backend retained for reference.
 
 For local development, start the API and client in separate terminals:
 
 ```sh
-dotnet run --project api/src/PrintSpare.Api
+dotnet run --project api/src/SpareShare3d.Api
 cd client && npm install && npm run dev
 ```
 
@@ -45,8 +45,8 @@ Configure these application settings in the API App Service:
 Database__Provider=SqlServer
 ConnectionStrings__Default=<Azure SQL connection string>
 Auth__SigningKey=<random secret of at least 32 bytes>
-Auth__Issuer=PrintSpare
-Auth__Audience=PrintSpare.Client
+Auth__Issuer=SpareShare3d
+Auth__Audience=SpareShare3d.Client
 Cors__AllowedOrigins__0=https://<your-static-web-app>.azurestaticapps.net
 ASPNETCORE_ENVIRONMENT=Production
 ```

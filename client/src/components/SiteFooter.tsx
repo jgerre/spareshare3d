@@ -100,7 +100,7 @@ export function SiteFooter() {
         {/* Bottom Bar */}
         <div className="footer-bottom-bar">
           <p className="footer-copy">
-            &copy; {CURRENT_YEAR} ModelShare / PrintSpare. Dedicated to circular economy and open right-to-repair in Europe.
+            &copy; {CURRENT_YEAR} ModelShare / SpareShare3d. Dedicated to circular economy and open right-to-repair in Europe.
           </p>
           <div className="footer-bottom-actions">
             <button
