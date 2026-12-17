@@ -4,7 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 
-namespace Spareshare3d.Api.Services;
+namespace SpareShare3d.Api.Services;
 
 public sealed class AuthService(
     UserManager<AppUser> users,

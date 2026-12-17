@@ -1,4 +1,4 @@
-namespace Spareshare3d.Api.Services;
+namespace SpareShare3d.Api.Services;
 
 public interface IFileStorage
 {

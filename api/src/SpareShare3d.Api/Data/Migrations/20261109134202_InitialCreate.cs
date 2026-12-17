@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Spareshare3d.Api.Data.Migrations
+namespace SpareShare3d.Api.Data.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

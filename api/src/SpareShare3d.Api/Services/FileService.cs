@@ -5,7 +5,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 
 
-namespace Spareshare3d.Api.Services;
+namespace SpareShare3d.Api.Services;
 
 public sealed class FileService(ApplicationDbContext db, IFileStorage storage, ILogger<FileService> logger)
 {

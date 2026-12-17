@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace Spareshare3d.Api.Domain;
+namespace SpareShare3d.Api.Domain;
 
 public sealed class AppUser : IdentityUser<int>
 {

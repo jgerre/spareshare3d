@@ -4,12 +4,12 @@ using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Spareshare3d.Api.Contracts;
-using Spareshare3d.Api.Data;
-using Spareshare3d.Api.Domain;
-using Spareshare3d.Api.Services;
+using SpareShare3d.Api.Contracts;
+using SpareShare3d.Api.Data;
+using SpareShare3d.Api.Domain;
+using SpareShare3d.Api.Services;
 
-namespace Spareshare3d.Api.Endpoints;
+namespace SpareShare3d.Api.Endpoints;
 
 public static class ApiEndpoints
 {

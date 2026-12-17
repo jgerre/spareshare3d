@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.WebUtilities;
 
 
-namespace Spareshare3d.Api.Services;
+namespace SpareShare3d.Api.Services;
 
 public sealed class CatalogService(ApplicationDbContext db, SignedUrlService signedUrls)
 {
