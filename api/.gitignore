@@ -1,5 +1,11 @@
 **/bin/
 **/obj/
+**/.vs/
 *.db
+*.db-shm
+*.db-wal
 data/
+**/Data/uploads/
 appsettings.Local.json
+**/*.csproj.user
+**/Properties/serviceDependencies.local.json*

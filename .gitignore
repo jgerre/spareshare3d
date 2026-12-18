@@ -2,6 +2,8 @@
 .env
 .env.local
 .env.*.local
+.vs/
+**/.vs/
 **/bin/
 **/obj/
 **/dist/
