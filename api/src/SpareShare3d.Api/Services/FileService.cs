@@ -3,6 +3,8 @@ using System.Buffers.Binary;
 using System.Text;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using SpareShare3d.Api.Data;
+using SpareShare3d.Api.Domain;
 
 
 namespace SpareShare3d.Api.Services;

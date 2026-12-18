@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.WebUtilities;
+using SpareShare3d.Api.Data;
+using SpareShare3d.Api.Contracts;
+using SpareShare3d.Api.Domain;
 
 
 namespace SpareShare3d.Api.Services;
