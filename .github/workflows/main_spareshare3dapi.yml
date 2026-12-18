@@ -24,10 +24,10 @@ jobs:
           dotnet-version: '10.0'
 
       - name: Build with dotnet
-        run: dotnet build api/src/SpareShare3d.Api/SpareShare3d.Api.csproj --configuration Release
+        run: dotnet build --configuration Release
 
       - name: dotnet publish
-        run: dotnet publish api/src/SpareShare3d.Api/SpareShare3d.Api.csproj -c Release -o ${{env.DOTNET_ROOT}}/myapp
+        run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -47,11 +47,11 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: .net-app
-
+      
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: "16d15c7a-4f69-4aaa-bc0f-d6de016517e7"
+          client-id: "560c4ff7-f8f4-465a-960c-35a5f56ad64d"
           tenant-id: "0bd34035-f43e-45c0-b416-c03a063d5557"
           subscription-id: "fca9a2e0-96b8-4815-bc0d-2126690430ce"
 
